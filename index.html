@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#080a11" />
+  <title>ASTRO: Titan Trouble</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <main class="game-shell">
+    <div id="game" aria-label="3D арена с титанами"></div>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Astro Titan Trouble"><span class="brand-mark">A</span><span>ASTRO<span class="brand-light">//</span>ARENA</span></a>
+      <div class="chapter"><span class="live-dot"></span><span>СЕКТОР 07</span><i></i><span>ОРБИТА ЗЕМЛИ</span></div>
+      <button class="sound-button" id="soundBtn" aria-label="Звук"><span class="sound-icon">♫</span><span>ЗВУК</span></button>
+    </header>
+    <section class="mission">
+      <div class="eyebrow"><span class="eyebrow-line"></span>МИССИЯ 01 <span class="eyebrow-dim">/ НЕПЛАНОВЫЙ ВИЗИТ</span></div>
+      <h1>ТИТАНЫ<br /><em>НЕ СПЯТ.</em></h1>
+      <p class="mission-copy">«Улучшенный» камермен 3.0 уже здесь.<br />Покажи ему, как встречают гостей.</p>
+      <div class="target-card">
+        <div class="target-avatar"><span>◉</span><i></i></div>
+        <div class="target-info"><span class="target-label">ЦЕЛЬ</span><strong id="targetName">КАМЕРМЕН ТИТАН 3.0</strong><div class="health-track"><span id="healthFill"></span></div></div>
+        <span class="target-status" id="targetStatus">АКТИВЕН</span>
+      </div>
+      <div class="skins">
+        <div class="skin-heading"><span>ВЫБЕРИ СКИН</span><span id="skinName">ORBITAL</span></div>
+        <div class="skin-options" role="group" aria-label="Скин астро туалета">
+          <button class="skin-chip selected" data-skin="orbital" aria-label="Orbital"><span class="swatch orbital"></span><span>ORBITAL</span></button>
+          <button class="skin-chip" data-skin="toxic" aria-label="Toxic"><span class="swatch toxic"></span><span>TOXIC</span></button>
+          <button class="skin-chip" data-skin="chrome" aria-label="Chrome"><span class="swatch chrome"></span><span>CHROME</span></button>
+        </div>
+      </div>
+      <div class="controls-hint"><span class="key">W</span><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="hint-text">движение</span><span class="key space-key">SPACE</span><span class="hint-text">прыжок</span></div>
+    </section>
+    <aside class="objective" id="objective"><span class="objective-icon">✦</span><div><span class="objective-kicker">ТВОЙ ХОД</span><strong>ВЫБЕРИ АТАКУ</strong><small>Подкрадись или сразу в бой</small></div><span class="objective-number">01<span>/02</span></span></aside>
+    <div class="boss-label camera-label" id="cameraLabel"><span class="boss-line"></span><span>КАМЕРМЕН 3.0</span><i>◆</i></div>
+    <div class="boss-label speaker-label hidden" id="speakerLabel"><span class="boss-line"></span><span>СПИКЕР ТИТАН</span><i>◆</i></div>
+    <section class="attack-panel" id="attackPanel">
+      <div class="panel-top"><div><span class="panel-kicker">АРСЕНАЛ АСТРО</span><h2>КАК АТАКУЕМ?</h2></div><span class="panel-count">01 — 03</span></div>
+      <div class="attack-options">
+        <button class="attack-card" data-attack="core"><span class="attack-key">Q</span><span class="attack-art art-core"><i>✦</i></span><span class="attack-copy"><strong>ЯДРО</strong><small>Подрыв рядом с ядром</small></span><span class="attack-arrow">↗</span></button>
+        <button class="attack-card" data-attack="head"><span class="attack-key">E</span><span class="attack-art art-head"><i>◉</i></span><span class="attack-copy"><strong>В ГОЛОВУ</strong><small>Таран по объективу</small></span><span class="attack-arrow">↗</span></button>
+        <button class="attack-card" data-attack="laser"><span class="attack-key">R</span><span class="attack-art art-laser"><i>⌁</i></span><span class="attack-copy"><strong>ЛАЗЕР</strong><small>Точный выстрел в ядро</small></span><span class="attack-arrow">↗</span></button>
+      </div>
+      <div class="panel-footer"><span><i class="small-dot"></i>ЗАПУСКАЙ, КОГДА ГОТОВ</span><span>ВЫБЕРИ КАРТОЧКУ</span></div>
+    </section>
+    <div class="toast" id="toast"></div>
+    <div class="crosshair" id="crosshair"><span></span><i></i></div>
+    <footer class="bottom-bar"><span>ASTRO <b>///</b> TITAN TROUBLE</span><span>ФИЗИКА ОБЛОМКОВ <i class="live-dot"></i></span><span>WASD <b>·</b> SPACE <b>·</b> Q / E / R</span></footer>
+    <div class="loading" id="loading"><span class="loader-mark">A</span><span>ЗАГРУЗКА АРЕНЫ</span><i></i></div>
+    <div class="mobile-controls" id="mobileControls"><div class="move-pad"><button data-move="forward">▲</button><div><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div></div><button class="jump-button" id="jumpBtn">ПРЫЖОК</button></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
