@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#080b12" />
+  <title>ASTRO PANIC — TITAN 3.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game">
+    <canvas id="scene" aria-label="3D арена космических титанов"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Astro Panic"><span class="brand-mark">✳</span><span>ASTRO<span class="brand-light">PANIC</span><small>Космический беспредел</small></span></a>
+      <div class="mission"><span class="live-dot"></span><span>АРЕНА 01</span><i></i><span id="phaseLabel">ЦЕЛЬ: КАМЕРА ТИТАН 3.0</span></div>
+      <button id="soundBtn" class="icon-btn" aria-label="Включить или выключить звук">♫ <span>ЗВУК</span></button>
+    </header>
+    <section class="hud-left">
+      <div class="eyebrow"><span>01</span> КОСМИЧЕСКАЯ УГРОЗА</div>
+      <h1>ТИТАН<br><em>3.0</em></h1>
+      <div class="target-card"><div class="target-icon">◉</div><div><b id="targetName">КАМЕРА-МЕН</b><small id="targetSub">УЛУЧШЕННЫЙ · ЧЁРНЫЙ КОРПУС</small></div><span class="target-arrow">↗</span></div>
+      <div class="health-row"><span>СОСТОЯНИЕ</span><span id="healthText">100%</span></div><div class="health-track"><i id="healthBar"></i></div>
+      <div class="status-line"><span class="status-dot"></span><span id="statusText">СВЕРХУ ИДЁТ ЗАСАДА</span></div>
+    </section>
+    <section class="hud-right">
+      <div class="coords"><span>КООРДИНАТЫ</span><b>31° 08′ N<br>ASTRO SECTOR</b></div>
+      <div class="wave-card"><div class="wave-top"><span>УРОВЕНЬ УГРОЗЫ</span><b>MAX</b></div><div class="wave-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>АНОМАЛЬНАЯ АКТИВНОСТЬ</small></div>
+      <div class="kill-feed" id="killFeed"><span>● СИГНАЛ ПЕРЕХВАЧЕН</span><b>«Никаких пушек? Только две огромные пушки.»</b></div>
+    </section>
+    <div id="toast" class="toast" aria-live="polite"></div>
+    <div class="crosshair"><i></i><i></i><i></i><i></i><span>+</span></div>
+    <div class="bottom-ui">
+      <div class="skin-panel">
+        <div class="skin-title"><span>ТВОЙ АСТРО ТУАЛЕТ</span><span id="skinCount">01 / 04</span></div>
+        <div class="skin-select">
+          <button id="skinPrev" class="skin-arrow" aria-label="Предыдущий скин">‹</button>
+          <div class="skin-chip"><span id="skinSwatch"></span><div><b id="skinName">КОСМИЧЕСКИЙ ХРОМ</b><small>ВЫБРАТЬ СКИН <kbd>Q</kbd></small></div></div>
+          <button id="skinNext" class="skin-arrow" aria-label="Следующий скин">›</button>
+        </div>
+      </div>
+      <div class="action-panel">
+        <div class="action-heading"><span>ВЫБЕРИ АТАКУ</span><span class="hint">ЗАПУСКАЙ АСТРО-КОПИЮ В ЦЕЛЬ</span></div>
+        <div class="actions">
+          <button class="action-card active" data-action="core"><span class="action-num">01</span><span class="action-icon core-icon">✹</span><span class="action-copy"><b>ЯДРО</b><small>ВЗРЫВ · −2 КОНЕЧНОСТИ</small></span><span class="action-key">1</span></button>
+          <button class="action-card" data-action="head"><span class="action-num">02</span><span class="action-icon head-icon">◉</span><span class="action-copy"><b>ГОЛОВА</b><small>РАЗБИТЬ КАМЕРУ</small></span><span class="action-key">2</span></button>
+          <button class="action-card" data-action="laser"><span class="action-num">03</span><span class="action-icon laser-icon">ϟ</span><span class="action-copy"><b>ЛАЗЕР</b><small>ПРЯМО В ЯДРО</small></span><span class="action-key">3</span></button>
+        </div>
+      </div>
+      <button id="launchBtn" class="launch-btn"><span class="launch-icon">➤</span><span>ЗАПУСТИТЬ АСТРО</span><kbd>SPACE</kbd></button>
+    </div>
+    <div class="reticle-label">ASTRO-CAM <span>LIVE</span></div>
+    <div class="help-hint"><kbd>DRAG</kbd> ПОВОРОТ КАМЕРЫ <span>·</span> <kbd>Q</kbd> СКИН</div>
+    <div id="intro" class="intro">
+      <div class="intro-grid"></div><div class="intro-content"><div class="intro-kicker"><span>TRANSMISSION INCOMING</span><span>● LIVE</span></div><div class="intro-logo">ASTRO<br><em>PANIC</em></div><p>ОНИ ПОРТИЛИ НАШИ ШЕИ.<br><strong>ПОРА ПОРТИТЬ ИМ ДЕНЬ.</strong></p><button id="startBtn" class="start-btn">ВЫЙТИ НА ОРБИТУ <span>↗</span></button><small>АРКАДНЫЙ РЕЖИМ · 1 ИГРОК · БЕЗУМНАЯ ФИЗИКА</small></div><div class="intro-side">SKIBIDI<br>SPACE<br>PROGRAM</div></div>
+    <div id="result" class="result hidden"><div class="result-kicker">МИССИЯ ВЫПОЛНЕНА</div><h2 id="resultTitle">УБЕДИТЕЛЬНЫЙ АРГУМЕНТ.</h2><p id="resultText">Титан услышал. Спикер-мен уже в пути.</p><button id="againBtn" class="start-btn">ЕЩЁ РАЗ <span>↗</span></button></div>
+    <div class="scanlines"></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
